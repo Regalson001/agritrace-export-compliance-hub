@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriTrace | Export Intelligence</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <div>
+                <h2>AgriTrace</h2>
+                <small>EXPORT INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <p class="section-label">WORKSPACE</p>
+
+        <a href="#overview" class="nav active">Overview</a>
+        <a href="#lots" class="nav">Export consignments</a>
+        <a href="#integrity" class="nav">Traceability</a>
+        <a href="#sync" class="nav">Synchronization</a>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            SYSTEM OPERATIONAL
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+
+            <div>
+                <p class="eyebrow">OPERATIONS / INTELLIGENCE</p>
+                <h1>Export compliance overview</h1>
+                <p class="subtitle">
+                    Monitor agricultural consignments,
+                    quality intelligence and provenance.
+                </p>
+            </div>
+
+            <div class="header-actions">
+                <button id="refreshBtn">Refresh</button>
+                <button id="demoBtn" class="primary">
+                    Load demo data
+                </button>
+            </div>
+
+        </header>
+
+        <section class="metrics" id="overview">
+
+            <article class="metric">
+                <span>Total consignments</span>
+                <h2 id="totalLots">0</h2>
+                <small>Registered export lots</small>
+            </article>
+
+            <article class="metric">
+                <span>Compliant lots</span>
+                <h2 id="compliantLots">0</h2>
+                <small>Passing demo rules</small>
+            </article>
+
+            <article class="metric">
+                <span>Require attention</span>
+                <h2 id="reviewLots">0</h2>
+                <small>Review and non-compliant</small>
+            </article>
+
+            <article class="metric">
+                <span>Sealed provenance</span>
+                <h2 id="sealedLots">0</h2>
+                <small>Cryptographic records</small>
+            </article>
+
+        </section>
+
+        <section class="grid">
+
+            <article class="panel map-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Supply chain geography</h3>
+                        <p>Consignment origin locations</p>
+                    </div>
+                </div>
+
+                <div id="map"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Compliance distribution</h3>
+                        <p>Current operational status</p>
+                    </div>
+                </div>
+
+                <div id="distribution"></div>
+                <div id="legend"></div>
+            </article>
+
+        </section>
+
+        <section class="grid">
+
+            <article class="panel">
+                <h3>Moisture quality trend</h3>
+                <p>Recorded moisture measurements</p>
+                <div id="trendChart"></div>
+            </article>
+
+            <article class="panel" id="sync">
+                <h3>Synchronization telemetry</h3>
+                <p>Offline queue health</p>
+
+                <div id="syncStats"></div>
+
+                <button id="processSync" class="full">
+                    Process pending queue
+                </button>
+            </article>
+
+        </section>
+
+        <section class="panel" id="lots">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Export consignments</h3>
+                    <p>Operational lot register</p>
+                </div>
+
+                <div>
+                    <button id="csvExport">CSV</button>
+                    <button id="jsonExport">JSON</button>
+                </div>
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>LOT ID</th>
+                            <th>COMMODITY</th>
+                            <th>ORIGIN</th>
+                            <th>DESTINATION</th>
+                            <th>QUANTITY</th>
+                            <th>MOISTURE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lotsTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel" id="integrity">
+
+            <h3>Cryptographic provenance verification</h3>
+
+            <p>Verify a signed lot payload.</p>
+
+            <textarea
+                id="payloadInput"
+                placeholder="Paste QR payload JSON here..."
+            ></textarea>
+
+            <button id="verifyBtn" class="primary">
+                Verify provenance
+            </button>
+
+            <pre id="verificationResult"></pre>
+
+        </section>
+
+        <footer>
+            AGRITRACE EXPORT COMPLIANCE HUB
+            <span>ENGINEERING DEMONSTRATION</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/app.js"></script>
+
+</body>
+</html>
